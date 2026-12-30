@@ -1,13 +1,13 @@
 export const portfolio = {
   name: "Elvn Enterprise",
-  role: "Software Developer",
+  role: "Software Development Company",
   location: "Nigeria",
 
   intro:
-    "I design and build digital products that help people and businesses work with more clarity.",
+    "We design and build digital products that help people and businesses work with more clarity.",
 
   about:
-    "I’m a software developer focused on building useful products from idea to implementation. I work across frontend, backend and mobile applications, pairing thoughtful design with practical engineering.",
+    "At ELVN, we build useful products from idea to implementation. Our work spans web, backend, and mobile applications, pairing thoughtful design with practical engineering.",
 
   socials: {
     github: "https://github.com/emmanuel9fortune",
@@ -41,9 +41,9 @@ export const portfolio = {
       slug: "hotel-management-system",
       title: "Regal Empire Hotel Platform",
       description:
-        "A property management system for one physical hotel, connecting its public guest website and booking journey with a secure staff portal for front desk, service, finance, and hotel operations.",
+        "We built Regal Empire as a property management system for one physical hotel, connecting its public guest website and booking journey with a secure staff portal for front desk, service, finance, and hotel operations.",
       overview:
-        "Regal Empire brings the guest website and the hotel's day-to-day operations together. Guests can explore the property and book a stay, while staff work from a secure portal with access based on their role.",
+        "We connected the guest website and the hotel’s day-to-day operations in one platform. Guests can explore the property and book a stay, while staff use a secure portal with access based on their role.",
       modules: [
         {
           title: "Guest website & booking",
@@ -93,9 +93,9 @@ export const portfolio = {
       slug: "hospital-management-system",
       title: "Carepoint Hospital Management System",
       description:
-        "Carepoint is a hospital operations platform I built to bring patient care and daily administration into one system. It connects patient records and antenatal care with clinical workflows, prescriptions and pharmacy, lab and scan requests, billing, stock operations, staff expenses, and transaction audits.",
+        "We built Carepoint as a hospital operations platform that brings patient care and daily administration into one system. It connects patient records and antenatal care with clinical workflows, prescriptions and pharmacy, lab and scan requests, billing, stock operations, staff expenses, and transaction audits.",
       overview:
-        "Carepoint brings patient care and hospital operations into one workflow. The main design challenge was supporting a working hospital's existing processes while moving its records from MongoDB into PostgreSQL. The platform includes migration tools for that transition.",
+        "We designed Carepoint to bring patient care and hospital operations into one workflow. A central engineering challenge was supporting an existing hospital’s processes while moving its records from MongoDB into PostgreSQL. The platform includes migration tools for that transition.",
       modules: [
         {
           title: "Patient care records",
@@ -125,7 +125,7 @@ export const portfolio = {
         { label: "Deployment", value: "Windows centre server · local hospital network" },
       ],
       migration:
-        "Carepoint supports an existing hospital's transition from MongoDB records to PostgreSQL with dedicated migration tools. The work centers on carrying forward established records and workflows as the hospital moves to the new data store.",
+        "We built dedicated migration tools to support an existing hospital’s move from MongoDB records to PostgreSQL. The work centers on carrying forward established records and workflows as the hospital moves to the new data store.",
       tags: ["React", "TypeScript", "Express", "Node.js", "PostgreSQL", "Local network"],
       type: "Healthcare",
     },

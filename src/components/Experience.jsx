@@ -26,11 +26,11 @@ export default function Experience() {
           <div data-aos="fade-up">
           <p className="text-[10px] font-semibold uppercase tracking-[.22em] text-[#B8F34A]">Past gigs / Auchi, Nigeria</p>
             <h2 className="mt-5 text-[clamp(3rem,6.5vw,6rem)] font-semibold leading-[.91] tracking-[-.075em] text-[#F6F7F4]">
-              People and<br /><span className="text-[#A7B0A8]">places I’ve worked with.</span>
+              People and<br /><span className="text-[#A7B0A8]">places we’ve worked with.</span>
             </h2>
           </div>
           <p className="max-w-sm text-sm leading-7 text-[#F6F7F4]/60" data-aos="fade-up">
-            Local organizations I’ve had the opportunity to work with in Auchi.
+            Local organizations we’ve had the opportunity to work with in Auchi.
           </p>
         </div>
 

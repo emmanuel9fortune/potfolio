@@ -9,7 +9,7 @@ export default function Contact() {
           <div>
             <p className="text-[10px] font-semibold uppercase tracking-[.22em] text-[#36422F]">Let’s build something useful</p>
             <h2 className="mt-5 max-w-3xl text-[clamp(3rem,6.5vw,6rem)] font-semibold leading-[.92] tracking-[-.075em] text-[#111713]">Have a process<br /><span className="text-[#4E5D44]">worth improving?</span></h2>
-            <p className="mt-5 max-w-lg text-sm leading-7 text-[#293327]/75">Tell me what the day looks like now, and where you’d like software to help.</p>
+            <p className="mt-5 max-w-lg text-sm leading-7 text-[#293327]/75">Tell us what the day looks like now, and where software could help.</p>
           </div>
           <div className="flex flex-col items-start gap-3 md:items-end">
             <a href={`https://wa.me/${portfolio.contact.whatsapp.replace(/\D/g, "")}`} target="_blank" rel="noreferrer" className="group inline-flex w-fit items-center gap-3 rounded-full bg-[#111713] px-5 py-3.5 text-sm font-medium text-white transition hover:bg-[#354037]">
