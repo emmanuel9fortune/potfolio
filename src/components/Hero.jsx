@@ -1,171 +1,54 @@
-import { ArrowDown, ArrowUpRight} from "lucide-react";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { portfolio } from "../data/portfolio";
 
 export default function Hero() {
   return (
-    <section className="portfolio-grid relative min-h-screen overflow-hidden bg-[#00030c] text-[#F5F3EE]">
-      {/* Background glow */}
-      <div className="pointer-events-none absolute inset-0">
-        <div className="absolute left-[55%] top-[35%] h-[500px] w-[500px] -translate-x-1/2 rounded-full bg-white/[0.025] blur-3xl" />
-      </div>
-
-      <div className="relative mx-auto flex min-h-screen w-full max-w-7xl flex-col justify-center px-6 pb-20 pt-32">
-
-        {/* Availability */}
-        <div className="mb-14 flex items-center gap-3" data-aos="fade-left">
-          <span className="relative flex h-2.5 w-2.5">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
-            <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400" />
-          </span>
-
-          <span className="text-[11px] font-medium uppercase tracking-[0.28em] text-white/40">
-            Available for opportunities
-          </span>
-        </div>
-
-        {/* Main hero */}
-        <div className="grid items-end gap-12 lg:grid-cols-[minmax(0,1fr)_240px_minmax(280px,0.65fr)] lg:gap-16">
-
-          {/* ================= LEFT ================= */}
-          <div className="min-w-0">
-
-            <p className="mb-6 text-sm font-medium text-white/35" data-aos="fade-up">
-              {portfolio.role}
-              <span className="mx-2 text-white/15">/</span>
-              {portfolio.location}
-            </p>
-
-            <h1 className="max-w-[850px] text-[clamp(4rem,8.5vw,8.5rem)] font-semibold leading-[0.82] tracking-[-0.075em] text-white">
-
-              <span className="block" data-aos="fade-up">
-                Building digital
-              </span>
-
-              <span className="block text-[#D99A4E]" data-aos="fade-up">
-                systems that move
-              </span>
-
-              <span className="block" data-aos="fade-up">
-                businesses forward.
-              </span>
-
+    <section id="top" className="relative overflow-hidden bg-[#17251F] text-[#F4F0E7]">
+      <div className="pointer-events-none absolute inset-0 opacity-[0.07]" style={{ backgroundImage: "linear-gradient(rgba(255,255,255,.35) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.35) 1px, transparent 1px)", backgroundSize: "72px 72px" }} />
+      <div className="relative mx-auto flex min-h-[760px] max-w-7xl flex-col justify-between px-6 pb-8 pt-36 sm:px-10 lg:min-h-[820px] lg:px-16">
+        <div className="grid flex-1 items-center gap-14 lg:grid-cols-[1.25fr_0.75fr]">
+          <div className="max-w-4xl">
+            <div className="mb-9 inline-flex items-center gap-3 border-b border-[#D1B37C]/45 pb-3 text-[10px] uppercase tracking-[0.28em] text-[#D1B37C]" data-aos="fade-up">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#D1B37C]" />
+              Software developer · {portfolio.location}
+            </div>
+            <h1 className="max-w-4xl font-serif text-[clamp(3.8rem,8.5vw,8.4rem)] font-normal leading-[0.91] tracking-[-0.065em] text-[#F4F0E7]" data-aos="fade-up" data-aos-delay="80">
+              Thoughtful software,<br />
+              <span className="italic text-[#D1B37C]">made for real work.</span>
             </h1>
-
-          </div>
-
-          {/* ================= IMAGE ================= */}
-          <div className="relative mx-auto w-full max-w-[240px] lg:mx-0">
-
-            {/* Outer decoration */}
-            <div className="absolute -inset-5 rounded-[2.5rem] border border-white/[0.06]" />
-
-            <div className="absolute -inset-10 rounded-[3rem] border border-white/[0.035]" />
-
-            {/* Image */}
-            <div className="relative flex items-center justify-center">
-              <div className="absolute h-[420px] w-[420px] rounded-full bg-[#D99A4E]/10 blur-[100px]" />
-
-              <img
-                src="/3d.png"
-                alt="Company logo"
-                className="
-                  relative
-                  w-[280px]
-                  object-contain
-                  mix-blend-screen
-                  transition-transform
-                  duration-700
-                  hover:scale-105
-                  rounded-[2.5rem]
-                "
-              />
-            </div>
-            
-          </div>
-
-          {/* ================= RIGHT ================= */}
-          <div className="flex flex-col items-center lg:pb-2">
-
-            <p className="max-w-[360px] text-base leading-7 text-white/45 md:text-lg md:leading-8" data-aos="fade-up">
-              {portfolio.intro}
+            <p className="mt-8 max-w-xl text-base leading-8 text-[#F4F0E7]/65 sm:text-lg" data-aos="fade-up" data-aos-delay="160">
+              I build practical digital products and management systems for the way people work every day.
             </p>
-
-            {/* Buttons */}
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-
-              <a
-                href="#work"
-                className="group inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-black transition duration-300 hover:bg-white/85"
-                data-aos="fade-up"
-              >
-                View my work
-
-                <ArrowUpRight
-                  size={16}
-                  className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                />
+            <div className="mt-9 flex flex-wrap items-center gap-5" data-aos="fade-up" data-aos-delay="240">
+              <a href="#work" className="group inline-flex items-center gap-3 bg-[#D1B37C] px-6 py-3.5 text-sm font-medium text-[#17251F] transition hover:bg-[#E0C99B]">
+                Explore selected work <ArrowUpRight size={16} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
-
-              <a
-                href="#contact"
-                className="inline-flex items-center rounded-full border border-white/15 px-6 py-3 text-sm font-medium text-white/80 transition duration-300 hover:border-white/35 hover:text-white"
-                data-aos="fade-up"
-              >
-                Contact me
-              </a>
-
+              <a href="#contact" className="text-sm text-[#F4F0E7]/70 transition hover:text-white">Get in touch</a>
             </div>
-
-            {/* Socials */}
-            <div className="mt-8 flex items-center gap-2" data-aos="fade-up">
-
-              <a
-                href={portfolio.socials.github}
-                aria-label="GitHub"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-white/40 transition hover:border-white/25 hover:text-white"
-              >
-                GH
-              </a>
-
-              <a
-                href={portfolio.socials.linkedin}
-                aria-label="LinkedIn"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-white/40 transition hover:border-white/25 hover:text-white"
-              >
-                in
-              </a>
-
-            </div>
-
           </div>
 
+          <div className="relative mx-auto w-full max-w-[390px] lg:justify-self-end" data-aos="fade-left" data-aos-delay="180">
+            <div className="absolute -inset-5 border border-[#D1B37C]/20" />
+            <div className="relative aspect-[4/5] overflow-hidden bg-[#26362E]">
+              <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_72%_28%,rgba(209,179,124,.22),transparent_42%)]" />
+              <div className="absolute inset-x-8 top-10 h-px bg-[#D1B37C]/35" />
+              <div className="absolute left-8 top-8 font-serif text-5xl text-[#D1B37C]/80">E.</div>
+              <div className="absolute bottom-9 left-8 right-8 border-t border-[#D1B37C]/35 pt-5">
+                <p className="text-[10px] uppercase tracking-[0.25em] text-[#D1B37C]">Independent practice</p>
+                <p className="mt-3 font-serif text-3xl leading-tight text-[#F4F0E7]">Clear thinking.<br />Useful technology.</p>
+                <p className="mt-5 text-xs uppercase tracking-[0.18em] text-[#F4F0E7]/45">{portfolio.name} · Nigeria</p>
+              </div>
+              <div className="absolute bottom-[43%] right-8 h-28 w-28 rounded-full border border-[#D1B37C]/25" />
+              <div className="absolute bottom-[46%] right-11 h-[5.5rem] w-[5.5rem] rounded-full border border-[#D1B37C]/15" />
+            </div>
+          </div>
         </div>
 
-        {/* Bottom information */}
-        <div className="mt-20 flex items-center justify-between border-t border-white/[0.07] pt-5">
-
-          <span className="text-[10px] uppercase tracking-[0.25em] text-white/20">
-            Based in Nigeria
-          </span>
-
-          <a
-            href="#work"
-            className="group flex items-center gap-3 text-[10px] uppercase tracking-[0.25em] text-white/30 transition hover:text-white/60"
-          >
-            Scroll to explore
-
-            <ArrowDown
-              size={13}
-              className="transition-transform group-hover:translate-y-1"
-            />
-          </a>
-
-          <span className="text-[10px] uppercase tracking-[0.25em] text-white/20">
-            2026
-          </span>
-
+        <div className="mt-14 flex items-center justify-between border-t border-white/15 pt-5 text-[10px] uppercase tracking-[0.2em] text-[#F4F0E7]/45">
+          <span>Based in {portfolio.location}</span>
+          <a href="#work" className="group inline-flex items-center gap-2 transition hover:text-[#D1B37C]">Scroll to explore <ArrowDown size={13} className="transition-transform group-hover:translate-y-1" /></a>
+          <span>Portfolio · {new Date().getFullYear()}</span>
         </div>
-
       </div>
     </section>
   );

@@ -1,59 +1,89 @@
-import { ArrowUpRight, BedDouble, Hospital } from "lucide-react";
+import { ArrowUpRight, BedDouble, CalendarDays, ClipboardList, LayoutDashboard, Search, UsersRound } from "lucide-react";
 import { portfolio } from "../data/portfolio";
 
-const projectIcons = [BedDouble, Hospital];
+const previewDetails = [
+  {
+    app: "Hospitality desk",
+    icon: BedDouble,
+    nav: ["Overview", "Rooms", "Reservations", "Guests"],
+    cards: [["Rooms", "—"], ["Arrivals", "—"], ["Occupancy", "—"]],
+    rows: [["Room overview", "Room status"], ["Reservations", "Guest details"], ["Daily activity", "Front desk"]],
+  },
+  {
+    app: "Care desk",
+    icon: ClipboardList,
+    nav: ["Overview", "Patients", "Appointments", "Records"],
+    cards: [["Patients", "—"], ["Appointments", "—"], ["Records", "—"]],
+    rows: [["Patient overview", "Visit details"], ["Appointments", "Care team"], ["Daily activity", "Reception"]],
+  },
+];
+
+function ProjectPreview({ project, detail }) {
+  const Icon = detail.icon;
+
+  return (
+    <div className="relative overflow-hidden border border-[#17251F]/10 bg-[#E9E5DB] p-4 sm:p-6 lg:p-8">
+      <div className="mb-3 flex items-center justify-between px-1 text-[9px] uppercase tracking-[0.19em] text-[#17251F]/45 sm:mb-4">
+        <span>Visual concept · for illustration</span>
+        <span className="hidden sm:inline">{project.number} / Interface study</span>
+      </div>
+      <div className="overflow-hidden border border-[#17251F]/10 bg-[#FBFAF7] shadow-[0_18px_50px_rgba(23,37,31,0.08)]">
+        <div className="flex h-10 items-center gap-1.5 border-b border-[#17251F]/10 px-3 sm:h-12 sm:px-4">
+          <i className="h-1.5 w-1.5 rounded-full bg-[#D1B37C]" />
+          <i className="h-1.5 w-1.5 rounded-full bg-[#17251F]/15" />
+          <i className="h-1.5 w-1.5 rounded-full bg-[#17251F]/15" />
+          <div className="ml-3 flex h-5 flex-1 items-center rounded-sm bg-[#F1EFE9] px-2 text-[8px] text-[#17251F]/40 sm:ml-5 sm:h-6">{detail.app}</div>
+        </div>
+        <div className="grid min-h-[245px] grid-cols-[78px_1fr] sm:min-h-[295px] sm:grid-cols-[130px_1fr]">
+          <aside className="bg-[#17251F] px-2 py-3 sm:px-3 sm:py-4">
+            <div className="mb-5 flex items-center gap-1.5 px-1 text-[8px] font-medium text-[#F4F0E7] sm:mb-7 sm:gap-2 sm:px-2 sm:text-[9px]"><Icon size={12} className="text-[#D1B37C] sm:h-[14px] sm:w-[14px]" /> {detail.app}</div>
+            <div className="space-y-1.5">
+              {detail.nav.map((item, index) => (
+                <div key={item} className={`flex items-center gap-1.5 rounded-sm px-1.5 py-1.5 text-[8px] sm:gap-2 sm:px-2 sm:py-2 sm:text-[9px] ${index === 0 ? "bg-white/10 text-[#F4F0E7]" : "text-[#F4F0E7]/45"}`}>
+                  {index === 0 ? <LayoutDashboard size={11} /> : index === 1 ? <UsersRound size={11} /> : <CalendarDays size={11} />}{item}
+                </div>
+              ))}
+            </div>
+          </aside>
+          <div className="min-w-0 p-3 sm:p-5">
+            <div className="flex items-start justify-between gap-3">
+              <div><p className="text-[8px] uppercase tracking-[0.18em] text-[#17251F]/35">Overview</p><p className="mt-1 font-serif text-base text-[#17251F] sm:text-xl">Good morning</p></div>
+              <div className="flex h-6 w-6 items-center justify-center rounded-full bg-[#D1B37C]/20 text-[8px] text-[#17251F] sm:h-8 sm:w-8 sm:text-[9px]">E</div>
+            </div>
+            <div className="mt-3 grid grid-cols-3 gap-1.5 sm:mt-5 sm:gap-2.5">
+              {detail.cards.map(([label, value]) => <div key={label} className="border border-[#17251F]/10 bg-white p-2 sm:p-3"><p className="text-[7px] text-[#17251F]/45 sm:text-[8px]">{label}</p><p className="mt-1 font-serif text-sm text-[#17251F] sm:text-lg">{value}</p><div className="mt-2 h-1 w-2/3 bg-[#D1B37C]/55" /></div>)}
+            </div>
+            <div className="mt-3 border border-[#17251F]/10 bg-white p-2.5 sm:mt-4 sm:p-3.5">
+              <div className="mb-2.5 flex items-center justify-between"><p className="text-[8px] font-medium text-[#17251F] sm:text-[9px]">Recent activity</p><Search size={11} className="text-[#17251F]/35" /></div>
+              {detail.rows.map(([name, type]) => <div key={name} className="flex items-center justify-between border-t border-[#17251F]/[0.07] py-2 text-[7px] sm:text-[8px]"><span className="text-[#17251F]/65">{name}</span><span className="text-[#17251F]/35">{type}</span></div>)}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export default function Projects() {
   return (
-    <section id="work" className="relative overflow-hidden bg-[#080808] px-6 py-28 text-white sm:px-10 lg:px-16 lg:py-36">
-      <div className="pointer-events-none absolute -right-48 top-20 h-[34rem] w-[34rem] rounded-full border border-[#D99A4E]/[0.07]" />
-      <div className="relative mx-auto max-w-7xl">
-        <div className="mb-16 grid gap-8 lg:grid-cols-[1fr_360px] lg:items-end">
-          <div data-aos="fade-up">
-            <p className="text-[11px] uppercase tracking-[0.3em] text-[#D99A4E]">Selected projects</p>
-            <h2 className="mt-6 text-[clamp(3.5rem,8vw,7rem)] font-medium leading-[0.88] tracking-[-0.07em] text-white">
-              Systems for<br /><span className="text-white/30">real work.</span>
-            </h2>
-          </div>
-          <p className="max-w-sm text-sm leading-7 text-white/45" data-aos="fade-up">
-            Digital management tools for the people keeping hospitality and healthcare moving.
-          </p>
+    <section id="work" className="bg-[#F4F0E7] px-6 py-24 text-[#17251F] sm:px-10 lg:px-16 lg:py-32">
+      <div className="mx-auto max-w-7xl">
+        <div className="mb-14 flex flex-col justify-between gap-7 border-b border-[#17251F]/15 pb-9 md:flex-row md:items-end" data-aos="fade-up">
+          <div><p className="text-[10px] uppercase tracking-[0.28em] text-[#8B6B3F]">Selected projects</p><h2 className="mt-4 font-serif text-[clamp(3rem,6.5vw,6rem)] font-normal leading-[0.95] tracking-[-0.055em] text-[#17251F]">Made for the<br /><span className="italic text-[#8B6B3F]">work that matters.</span></h2></div>
+          <p className="max-w-sm text-sm leading-7 text-[#17251F]/60">Two management system projects built around the practical needs of hospitality and healthcare.</p>
         </div>
-
-        <div className="grid gap-5 lg:grid-cols-2">
+        <div className="space-y-16 lg:space-y-24">
           {portfolio.projects.map((project, index) => {
-            const Icon = projectIcons[index] ?? BedDouble;
-
+            const detail = previewDetails[index] ?? previewDetails[0];
             return (
-              <article key={project.title} className="group relative overflow-hidden rounded-[2rem] border border-white/10 bg-[#101010] p-6 transition duration-500 hover:border-white/20 sm:p-8" data-aos="fade-up" data-aos-delay={index * 100}>
-                <div className="relative mb-8 flex aspect-[16/10] flex-col justify-between overflow-hidden rounded-[1.5rem] border border-white/[0.07] bg-[#141414] p-6 sm:p-8">
-                  <div className="pointer-events-none absolute -right-10 -top-20 h-64 w-64 rounded-full border border-white/[0.06]" />
-                  <div className="pointer-events-none absolute -right-2 -top-12 h-48 w-48 rounded-full border border-white/[0.06]" />
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono text-xs text-white/30">PROJECT / {project.number}</span>
-                    <span className="rounded-full border border-white/10 px-3 py-1 text-[10px] uppercase tracking-[0.18em] text-white/45">{project.type}</span>
-                  </div>
-                  <div className="relative flex items-end justify-between">
-                    <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-[#D99A4E]/20 bg-[#D99A4E]/[0.08] text-[#D99A4E] sm:h-20 sm:w-20">
-                      <Icon size={34} strokeWidth={1.25} />
-                    </div>
-                    <span className="text-[10px] uppercase tracking-[0.2em] text-white/25">Management software</span>
-                  </div>
-                </div>
-
-                <div className="flex items-start justify-between gap-5">
-                  <div>
-                    <p className="mb-3 text-[10px] uppercase tracking-[0.24em] text-white/30">{project.type} / Digital systems</p>
-                    <h3 className="text-2xl font-medium tracking-[-0.04em] text-white sm:text-3xl">{project.title}</h3>
-                    <p className="mt-4 max-w-lg text-sm leading-7 text-white/45">{project.description}</p>
-                  </div>
-                  <a href="#contact" aria-label={`Discuss a project like ${project.title}`} className="mt-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/10 text-white/45 transition group-hover:border-[#D99A4E]/50 group-hover:text-[#D99A4E]">
-                    <ArrowUpRight size={18} />
-                  </a>
-                </div>
-
-                <div className="mt-6 flex flex-wrap gap-2">
-                  {project.tags.map((tag) => <span key={tag} className="rounded-full border border-white/10 px-3 py-1.5 text-[10px] uppercase tracking-[0.12em] text-white/40">{tag}</span>)}
+              <article key={project.title} className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr] lg:items-center lg:gap-12" data-aos="fade-up">
+                <ProjectPreview project={project} detail={detail} />
+                <div className="py-1 lg:py-5">
+                  <p className="text-[10px] uppercase tracking-[0.22em] text-[#8B6B3F]">{project.number} <span className="px-2 text-[#17251F]/25">/</span> {project.type}</p>
+                  <h3 className="mt-4 max-w-lg font-serif text-3xl leading-[1.05] tracking-[-0.035em] text-[#17251F] sm:text-4xl">{project.title}</h3>
+                  <p className="mt-5 max-w-lg text-sm leading-7 text-[#17251F]/60">{project.description}</p>
+                  <div className="mt-6 flex flex-wrap gap-2">{project.tags.map((tag) => <span key={tag} className="border border-[#17251F]/15 px-3 py-1.5 text-[9px] uppercase tracking-[0.13em] text-[#17251F]/60">{tag}</span>)}</div>
+                  <a href="#contact" className="group mt-8 inline-flex items-center gap-2 border-b border-[#17251F]/25 pb-2 text-xs uppercase tracking-[0.14em] text-[#17251F] transition hover:border-[#8B6B3F] hover:text-[#8B6B3F]">Ask about this project <ArrowUpRight size={14} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /></a>
                 </div>
               </article>
             );

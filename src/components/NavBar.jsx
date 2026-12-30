@@ -13,13 +13,14 @@ export default function Navbar() {
   ];
 
   return (
-    <header className="fixed left-0 top-0 z-50 w-full px-5 py-5" data-aos="fade-up">
-      <nav className="mx-auto flex max-w-7xl items-center justify-between rounded-[15px] border border-white/10 bg-black/70 backdrop-blur-xl h-20 px-5 transition duration-300">
+    <header className="fixed left-0 top-0 z-50 w-full px-4 py-4 sm:px-6" data-aos="fade-up">
+      <nav className="mx-auto flex h-[68px] max-w-7xl items-center justify-between border border-[#17251F]/10 bg-[#F4F0E7]/95 px-5 shadow-[0_8px_30px_rgba(23,37,31,0.06)] backdrop-blur-xl sm:px-7">
         <a
-          href="#"
-          className="text-sm font-bold tracking-tight text-white"
+          href="#top"
+          className="flex flex-col text-[#17251F]"
         >
-          <img src="/mlogo.png" alt="Logo" className="h-18 w-35" />
+          <span className="font-serif text-2xl leading-none tracking-[-0.05em]">ELVN<span className="text-[#8B6B3F]">.</span></span>
+          <span className="mt-1 text-[8px] uppercase tracking-[0.17em] text-[#17251F]/45">Software development</span>
         </a>
 
         <div className="hidden items-center gap-8 md:flex">
@@ -27,7 +28,7 @@ export default function Navbar() {
             <a
               key={label}
               href={href}
-              className="text-sm text-white/50 transition hover:text-white"
+              className="text-xs text-[#17251F]/65 transition hover:text-[#8B6B3F]"
             >
               {label}
             </a>
@@ -36,28 +37,28 @@ export default function Navbar() {
 
         <a
           href="#contact"
-          className="hidden rounded-full bg-white px-5 py-2 text-sm font-semibold text-black transition hover:bg-white/85 md:block"
+          className="hidden border border-[#17251F]/20 px-4 py-2 text-xs text-[#17251F] transition hover:border-[#8B6B3F] hover:text-[#8B6B3F] md:block"
         >
           Let's talk
         </a>
 
         <button
           onClick={() => setOpen(!open)}
-          className="text-white md:hidden"
+          className="text-[#17251F] md:hidden"
         >
           {open ? <X size={21} /> : <Menu size={21} />}
         </button>
       </nav>
 
       {open && (
-        <div className="mx-2 mt-2 rounded-3xl border border-white/10 bg-black/95 p-5 backdrop-blur-xl md:hidden">
+        <div className="mx-2 mt-2 border border-[#17251F]/10 bg-[#F4F0E7] p-5 shadow-lg md:hidden">
           <div className="flex flex-col gap-5">
             {links.map(([label, href]) => (
               <a
                 key={label}
                 href={href}
                 onClick={() => setOpen(false)}
-                className="text-lg text-white/70"
+                className="text-lg text-[#17251F]/75"
               >
                 {label}
               </a>

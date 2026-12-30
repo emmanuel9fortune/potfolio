@@ -4,15 +4,13 @@ export const portfolio = {
   location: "Nigeria",
 
   intro:
-    "We design, develop and deploy modern digital solutions for businesses ready to operate smarter, scale faster and serve their customers better.",
+    "I design and build digital products that help people and businesses work with more clarity.",
 
   about:
-    "I'm a software developer focused on building useful products from idea to production. I work across frontend, backend and mobile applications, combining thoughtful design with solid engineering.",
+    "I’m a software developer focused on building useful products from idea to implementation. I work across frontend, backend and mobile applications, pairing thoughtful design with practical engineering.",
 
   socials: {
-    github: "https://github.com/",
-    linkedin: "https://linkedin.com/",
-    twitter: "https://x.com/",
+    github: "https://github.com/emmanuel9fortune",
   },
 
   skills: [

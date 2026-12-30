@@ -6,13 +6,10 @@ import Skills from "../components/Skills";
 import Experience from "../components/Experience";
 import Contact from "../components/Contact";
 import Footer from "../components/Footer";
-import Capabilities from "../components/Capabilities";
-import Industries from "../components/Industries";
-import WhyUs from "../components/WhyUs";
 
 function Home() {
   return (
-    <div className="min-h-screen overflow-x-hidden bg-[#080808] text-white">
+    <div className="min-h-screen overflow-x-hidden bg-[#F4F0E7] text-[#17251F]">
       <Navbar />
 
       <main>
@@ -20,10 +17,7 @@ function Home() {
         <Projects />
         <About />
         <Skills />
-        <Capabilities/>
-        <Industries/>
         <Experience />
-        <WhyUs/>
         <Contact />
       </main>
 
