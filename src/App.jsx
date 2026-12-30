@@ -12,7 +12,8 @@ export default function App() {
       duration: 800,
       easing: "ease-out-cubic",
       once: true,
-      offset: 80,
+      offset: 100,
+      disable: () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
     });
   }, []);
 

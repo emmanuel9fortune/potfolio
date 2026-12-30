@@ -1,9 +1,15 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap");
 @import "tailwindcss";
 
+@theme {
+  --font-sans: "DM Sans", "Segoe UI", Arial, sans-serif;
+  --font-serif: "Space Grotesk", "Segoe UI", sans-serif;
+}
+
 :root {
-  font-family: Inter, "Segoe UI", Arial, sans-serif;
-  color: #17251f;
-  background: #f4f0e7;
+  font-family: "DM Sans", "Segoe UI", Arial, sans-serif;
+  color: #111827;
+  background: #F4F6FA;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -17,12 +23,18 @@ body { min-width: 320px; margin: 0; }
 #root { width: 100%; min-height: 100svh; margin: 0; text-align: left; }
 h1, h2, h3, h4, p { margin-top: 0; }
 button, a { -webkit-tap-highlight-color: transparent; }
-a:focus-visible, button:focus-visible { outline: 2px solid #8b6b3f; outline-offset: 4px; }
-::selection { background: #d1b37c; color: #17251f; }
+a:focus-visible, button:focus-visible { outline: 2px solid #FF7759; outline-offset: 4px; }
+::selection { background: #7FE0E9; color: #111827; }
 ::-webkit-scrollbar { width: 8px; }
-::-webkit-scrollbar-track { background: #e9e5db; }
-::-webkit-scrollbar-thumb { border-radius: 999px; background: #9a967f; }
+::-webkit-scrollbar-track { background: #E5EAF2; }
+::-webkit-scrollbar-thumb { border-radius: 999px; background: #8590A3; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
+
+@keyframes atlas-drift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(0, -14px, 0) scale(1.04); }
+}
+.atlas-drift { animation: atlas-drift 8s ease-in-out infinite; }

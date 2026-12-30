@@ -34,27 +34,94 @@ export const portfolio = {
     {
       number: "01",
       slug: "hotel-management-system",
-      title: "Hotel Management System",
+      title: "Regal Empire Hotel Platform",
       description:
-        "A guest-facing hotel website with room browsing and availability checks, paired with a dedicated staff sign-in portal.",
+        "A property management system for one physical hotel, connecting its public guest website and booking journey with a secure staff portal for front desk, service, finance, and hotel operations.",
       overview:
-        "The public site introduces Regal Empire Luxury Hotel, lets guests explore rooms and amenities, and starts a booking availability check. A separate staff portal provides the entry point for hotel operations.",
-      highlights: ["Room browsing and rates", "Booking availability form", "Facilities, dining and amenities", "Separate staff sign-in portal"],
+        "Regal Empire brings the guest website and the hotel's day-to-day operations together. Guests can explore the property and book a stay, while staff work from a secure portal with access based on their role.",
+      modules: [
+        {
+          title: "Guest website & booking",
+          summary: "A public front door for the hotel and its rooms, services, and booking journey.",
+          items: ["Hotel information, rooms, facilities, restaurant, spa, gallery, and contact details", "Guests select dates and travelers, check availability, enter details, add rooms to a cart, and pay through the enabled gateway"],
+        },
+        {
+          title: "Front desk & room inventory",
+          summary: "Daily room and reservation work for the reception team.",
+          items: ["Arrivals, departures, in-house guests, room readiness, reservations, room assignment and moves", "Check-in and check-out", "Room types and physical rooms, nightly prices, photos, housekeeping status, and operational status"],
+        },
+        {
+          title: "Guest accounts & service sales",
+          summary: "Stay charges and hotel services recorded in one operational flow.",
+          items: ["Guest profiles, stay folios, charges, payments, balances, and printable invoices", "Restaurant, bar, spa, laundry, and other services", "Catalog items, unit prices, quantities, stock, discounts, extra charges, and paid or unpaid bills"],
+        },
+        {
+          title: "Finance & reconciliation",
+          summary: "A practical view of what was charged, received, spent, and settled.",
+          items: ["Analytics, expenses, and daily close", "Reconcile bookings, gateway settlements, cash and bank receipts, refunds, and expenses", "Payment gateway configuration and payment records"],
+        },
+        {
+          title: "Operations, access & site settings",
+          summary: "Tools for keeping the property running and the portal controlled.",
+          items: ["Housekeeping tasks and maintenance requests", "Staff accounts, roles, permissions, account status, activity records, and Super Admin access", "Hotel details, logo, public media, colors, social links, and seasonal decorations"],
+        },
+      ],
+      bookingSteps: ["Choose dates & travelers", "Check availability", "Enter guest details", "Add rooms to cart", "Pay & verify"],
+      roles: [
+        { title: "Guest", text: "Explore the hotel, choose dates and travelers, check room availability, add a room to the cart, and pay. The stay becomes a confirmed reservation after payment is successfully verified." },
+        { title: "Receptionist", text: "Review arrivals and departures, see in-house guests and room readiness, assign or move rooms, and complete check-in and check-out." },
+        { title: "Service team", text: "Record restaurant, bar, spa, laundry, and other service sales, maintain item quantities, and track paid or unpaid bills." },
+        { title: "Finance staff", text: "Review folios and payments, reconcile gateway settlements and cash or bank receipts, record expenses, close the day, and verify refund outcomes." },
+        { title: "Super Admin", text: "Manage staff access, roles and permissions, review activity, and update hotel details, branding, public media, and site settings." },
+      ],
+      paymentNotes: [
+        { title: "A payment attempt is not a booking", text: "A temporary room hold is not a confirmed reservation. The system confirms the reservation only after the gateway payment is successfully verified." },
+        { title: "A recorded refund is not a money transfer", text: "The hotel handles refunds manually. Staff record the refund request, then verify and record the outcome after the hotel sends the money." },
+      ],
       websiteUrl: "https://new-hotel.ellvvnn7.workers.dev/",
       adminUrl: "https://new-hotel.ellvvnn7.workers.dev/admin",
-      tags: ["Guest website", "Booking", "Staff portal"],
+      tags: ["Property management", "Guest booking", "Hotel operations"],
       type: "Hospitality",
     },
     {
       number: "02",
       slug: "hospital-management-system",
-      title: "Hospital Management System",
+      title: "Carepoint Hospital Management System",
       description:
-        "A healthcare management system project focused on supporting the everyday coordination and administration of a hospital.",
+        "Carepoint is a hospital operations platform I built to bring patient care and daily administration into one system. It connects patient records and antenatal care with clinical workflows, prescriptions and pharmacy, lab and scan requests, billing, stock operations, staff expenses, and transaction audits.",
       overview:
-        "A hospital management system project built to support healthcare operations. A public demo link and confirmed feature list are not available in this portfolio yet.",
-      highlights: [],
-      tags: ["Healthcare", "Administration", "Management system"],
+        "Carepoint brings patient care and hospital operations into one workflow. The main design challenge was supporting a working hospital's existing processes while moving its records from MongoDB into PostgreSQL. The platform includes migration tools for that transition.",
+      modules: [
+        {
+          title: "Patient care records",
+          summary: "Clinical context that staff can follow across a patient's care.",
+          items: ["Patient records and antenatal cards", "Clinical notes, diagnoses, and vitals"],
+        },
+        {
+          title: "Orders, pharmacy & results",
+          summary: "From a clinical request through its fulfillment or result.",
+          items: ["Prescriptions and pharmacy dispensing", "Laboratory and scan requests with result management"],
+        },
+        {
+          title: "Hospital operations & billing",
+          summary: "Administrative workflows connected to daily hospital activity.",
+          items: ["Consumables and utilities workflows", "Checkout, debtor, and church billing", "Transaction audits and staff expenses"],
+        },
+        {
+          title: "Access & activity",
+          summary: "Controls and visibility across staff workflows.",
+          items: ["Role-based permissions", "Staff activity history", "Real-time dashboard notifications"],
+        },
+      ],
+      architecture: [
+        { label: "Web application", value: "React + TypeScript" },
+        { label: "Application server", value: "Express + Node.js" },
+        { label: "Database", value: "PostgreSQL" },
+        { label: "Deployment", value: "Windows centre server · local hospital network" },
+      ],
+      migration:
+        "Carepoint supports an existing hospital's transition from MongoDB records to PostgreSQL with dedicated migration tools. The work centers on carrying forward established records and workflows as the hospital moves to the new data store.",
+      tags: ["React", "TypeScript", "Express", "Node.js", "PostgreSQL", "Local network"],
       type: "Healthcare",
     },
   ],
