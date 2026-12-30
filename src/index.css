@@ -8,8 +8,8 @@
 
 :root {
   font-family: "DM Sans", "Segoe UI", Arial, sans-serif;
-  color: #111827;
-  background: #F4F6FA;
+  color: #111713;
+  background: #F6F7F4;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -23,11 +23,11 @@ body { min-width: 320px; margin: 0; }
 #root { width: 100%; min-height: 100svh; margin: 0; text-align: left; }
 h1, h2, h3, h4, p { margin-top: 0; }
 button, a { -webkit-tap-highlight-color: transparent; }
-a:focus-visible, button:focus-visible { outline: 2px solid #FF7759; outline-offset: 4px; }
-::selection { background: #7FE0E9; color: #111827; }
+a:focus-visible, button:focus-visible { outline: 2px solid #89B929; outline-offset: 4px; }
+::selection { background: #7FE0E9; color: #111713; }
 ::-webkit-scrollbar { width: 8px; }
-::-webkit-scrollbar-track { background: #E5EAF2; }
-::-webkit-scrollbar-thumb { border-radius: 999px; background: #8590A3; }
+::-webkit-scrollbar-track { background: #E9ECE6; }
+::-webkit-scrollbar-thumb { border-radius: 999px; background: #879187; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }

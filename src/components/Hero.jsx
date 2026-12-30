@@ -1,65 +1,44 @@
-import { ArrowDown, ArrowUpRight, BedDouble, Hospital } from "lucide-react";
+import { ArrowDown, ArrowUpRight, MoveUpRight } from "lucide-react";
 import { portfolio } from "../data/portfolio";
-import { Link } from "react-router-dom";
-
-const projectIcons = [BedDouble, Hospital];
 
 export default function Hero() {
   return (
-    <section id="top" className="relative overflow-hidden bg-[#111827] text-[#F4F6FA]">
-      <div className="pointer-events-none absolute inset-0 opacity-[0.07]" style={{ backgroundImage: "linear-gradient(rgba(255,255,255,.35) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.35) 1px, transparent 1px)", backgroundSize: "72px 72px" }} />
-      <div className="atlas-drift pointer-events-none absolute -right-32 top-28 h-72 w-72 rounded-full bg-[#7FE0E9]/[0.08] blur-3xl" />
-      <div className="relative mx-auto flex min-h-[760px] max-w-7xl flex-col justify-between px-6 pb-8 pt-36 sm:px-10 lg:min-h-[820px] lg:px-16">
-        <div className="grid flex-1 items-center gap-14 lg:grid-cols-[1.25fr_0.75fr]">
-          <div className="max-w-4xl">
-            <div className="mb-9 inline-flex items-center gap-3 border-b border-[#7FE0E9]/45 pb-3 text-[10px] uppercase tracking-[0.28em] text-[#7FE0E9]" data-aos="fade-up">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#7FE0E9]" />
-              ELVN / SOFTWARE SYSTEMS · {portfolio.location}
+    <section id="top" className="relative overflow-hidden bg-[#F6F7F4] px-5 pb-7 pt-32 text-[#111713] sm:px-8 lg:px-12 lg:pt-36">
+      <div className="mx-auto max-w-[1440px]">
+        <div className="grid min-h-[650px] items-center gap-10 border-b border-[#111713]/15 pb-12 lg:grid-cols-[1.14fr_.86fr] lg:gap-12 lg:pb-16">
+          <div className="relative z-10" data-aos="fade-up">
+            <div className="mb-8 flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[.22em] text-[#59615B]">
+              <span className="h-2 w-2 rounded-full bg-[#B8F34A] ring-4 ring-[#B8F34A]/20" />
+              Independent software developer <span className="text-[#A5AAA6]">/</span> {portfolio.location}
             </div>
-            <h1 className="max-w-4xl font-serif text-[clamp(3.5rem,6vw,6rem)] font-normal leading-[0.96] tracking-[-0.06em] text-[#F4F6FA]" data-aos="fade-up" data-aos-delay="80">
-              Behind a smooth day<br />
-              <span className="italic text-[#7FE0E9]">is a good system.</span>
+            <h1 className="max-w-[900px] text-[clamp(3.7rem,6.2vw,6.4rem)] font-semibold leading-[.9] tracking-[-.08em]">
+              <span className="block lg:whitespace-nowrap">I build software</span><span className="block lg:whitespace-nowrap">for the work</span><span className="block text-[#68736B] lg:whitespace-nowrap">behind the work.</span>
             </h1>
-            <p className="mt-8 max-w-xl text-base leading-8 text-[#F4F6FA]/65 sm:text-lg" data-aos="fade-up" data-aos-delay="160">
-              I build practical software for hospitality, healthcare, and the people keeping both moving.
-            </p>
-            <div className="mt-9 flex flex-wrap items-center gap-5" data-aos="fade-up" data-aos-delay="240">
-              <a href="#work" className="group inline-flex items-center gap-3 bg-[#7FE0E9] px-6 py-3.5 text-sm font-medium text-[#111827] transition hover:bg-[#A2F0F2]">
-                Explore selected work <ArrowUpRight size={16} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </a>
-              <a href="#contact" className="text-sm text-[#F4F6FA]/70 transition hover:text-white">Get in touch</a>
+            <div className="mt-9 grid max-w-2xl gap-6 sm:grid-cols-[1fr_auto] sm:items-end">
+              <p className="max-w-md text-base leading-7 text-[#565E58] sm:text-lg">Practical digital systems for hospitality, healthcare, and the teams who keep each day moving.</p>
+              <a href="#work" className="group inline-flex h-12 w-fit items-center gap-3 rounded-full bg-[#111713] px-5 text-sm font-medium text-white transition hover:bg-[#303A33]">See the work <span className="grid h-7 w-7 place-items-center rounded-full bg-[#B8F34A] text-[#111713]"><ArrowDown size={14} className="transition-transform group-hover:translate-y-0.5" /></span></a>
             </div>
           </div>
 
-          <div className="relative mx-auto w-full max-w-[430px] lg:justify-self-end" data-aos="fade-left" data-aos-delay="180">
-            <div className="absolute -inset-5 border border-[#7FE0E9]/20" />
-            <div className="relative overflow-hidden bg-[#1C2B40] p-6 sm:p-8">
-              <div className="mb-7 flex items-center justify-between border-b border-[#7FE0E9]/30 pb-4 text-[9px] uppercase tracking-[0.2em] text-[#7FE0E9]">
-                <span>Field notes / project index</span><span>01—02</span>
+          <div className="relative mx-auto w-full max-w-[560px] lg:justify-self-end" data-aos="fade-left" data-aos-delay="120">
+            <div className="absolute -right-5 -top-5 h-24 w-24 rounded-full bg-[#B8F34A] sm:-right-8 sm:-top-8 sm:h-36 sm:w-36" />
+            <div className="relative overflow-hidden rounded-[2px] bg-[#17211A] shadow-[0_28px_70px_rgba(17,23,19,.16)]">
+              <img src="/hero.png" alt="Portrait of the developer" className="h-[340px] w-full object-cover object-center opacity-95 sm:h-[435px]" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#111713]/90 via-[#111713]/5 to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 p-6 text-white sm:p-8">
+                <div className="mb-3 flex items-center justify-between border-b border-white/25 pb-3 text-[9px] font-semibold uppercase tracking-[.2em] text-white/75"><span>My approach</span><span>01 / 03</span></div>
+                <p className="max-w-md text-xl font-medium leading-tight tracking-[-.035em] sm:text-2xl">Start with people and their process. Build for a better day.</p>
+                <a href="#approach" className="mt-4 inline-flex items-center gap-2 text-xs font-medium text-[#B8F34A]">More about my approach <MoveUpRight size={14} /></a>
               </div>
-              <p className="mb-5 font-serif text-2xl text-[#F4F6FA]">Systems in practice.</p>
-              <div className="border-t border-[#F4F6FA]/15">
-                {portfolio.projects.map((project, index) => {
-                  const Icon = projectIcons[index] ?? BedDouble;
-                  return (
-                    <Link key={project.slug} to={`/projects/${project.slug}`} className="group flex items-center gap-4 border-b border-[#F4F6FA]/15 py-5 transition-colors hover:bg-white/[0.035]">
-                      <span className="font-mono text-[10px] text-[#7FE0E9]">{project.number}</span>
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center border border-[#7FE0E9]/25 text-[#7FE0E9]"><Icon size={17} strokeWidth={1.4} /></span>
-                      <span className="min-w-0 flex-1"><span className="block text-[9px] uppercase tracking-[0.18em] text-[#F4F6FA]/40">{project.type}</span><span className="mt-1 block text-sm text-[#F4F6FA]/85">{project.title}</span></span>
-                      <ArrowUpRight size={16} className="shrink-0 text-[#F4F6FA]/40 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#7FE0E9]" />
-                    </Link>
-                  );
-                })}
-              </div>
-              <p className="mt-5 text-[9px] uppercase tracking-[0.16em] text-[#F4F6FA]/40">Hospitality · healthcare · software</p>
             </div>
+            <div className="absolute -bottom-5 -left-3 hidden rounded-sm bg-white px-4 py-3 text-[9px] font-semibold uppercase tracking-[.16em] shadow-xl sm:block sm:-left-8"><span className="mr-2 inline-block h-2 w-2 rounded-full bg-[#B8F34A]" /> Useful by design</div>
           </div>
         </div>
 
-        <div className="mt-14 flex items-center justify-between border-t border-white/15 pt-5 text-[10px] uppercase tracking-[0.2em] text-[#F4F6FA]/45">
-          <span>Based in {portfolio.location}</span>
-          <a href="#work" className="group inline-flex items-center gap-2 transition hover:text-[#7FE0E9]">Scroll to explore <ArrowDown size={13} className="transition-transform group-hover:translate-y-1" /></a>
-          <span>Portfolio · {new Date().getFullYear()}</span>
+        <div className="flex flex-col gap-3 py-5 text-[10px] font-semibold uppercase tracking-[.19em] text-[#656D67] sm:flex-row sm:items-center sm:justify-between">
+          <span>Selected systems</span><span className="hidden h-px flex-1 bg-[#111713]/10 sm:block" />
+          <div className="flex flex-wrap gap-x-7 gap-y-2"><a href="#work" className="transition hover:text-[#111713]">Hospitality</a><a href="#work" className="transition hover:text-[#111713]">Healthcare</a><a href="#experience" className="transition hover:text-[#111713]">Local partnerships</a></div>
+          <a href="#contact" className="group inline-flex items-center gap-1 text-[#111713]">Have a project? <ArrowUpRight size={13} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /></a>
         </div>
       </div>
     </section>

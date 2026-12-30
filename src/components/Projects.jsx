@@ -87,30 +87,32 @@ export function ProjectPreview({ project, detail, compact = false }) {
 
 export default function Projects() {
   return (
-    <section id="work" className="relative overflow-hidden bg-[#111827] px-6 py-24 text-[#F4F6FA] sm:px-10 lg:px-16 lg:py-32">
-      <div className="pointer-events-none absolute -right-40 top-16 h-[28rem] w-[28rem] rounded-full border border-[#7FE0E9]/10" />
-      <div className="relative mx-auto max-w-7xl">
-        <div className="mb-12 grid gap-7 border-b border-white/15 pb-9 md:grid-cols-[1fr_340px] md:items-end" data-aos="fade-up">
+    <section id="work" className="bg-[#F6F7F4] px-5 py-20 text-[#111713] sm:px-8 lg:px-12 lg:py-28">
+      <div className="mx-auto max-w-[1440px]">
+        <div className="mb-14 grid gap-7 border-b border-[#111713]/15 pb-8 md:grid-cols-[1fr_330px] md:items-end" data-aos="fade-up">
           <div>
-            <p className="text-[10px] uppercase tracking-[0.28em] text-[#7FE0E9]">Systems index · 01—02</p>
-            <h2 className="mt-4 font-serif text-[clamp(3rem,6.5vw,6rem)] font-normal leading-[0.95] tracking-[-0.055em] text-[#F4F6FA]">From guest stays<br /><span className="italic text-[#7FE0E9]">to patient care.</span></h2>
+            <p className="text-[10px] font-semibold uppercase tracking-[.22em] text-[#68736B]">Selected work <span className="ml-2 text-[#A4AAA5]">/ 01 — 02</span></p>
+            <h2 className="mt-4 max-w-4xl text-[clamp(3rem,7vw,6.8rem)] font-semibold leading-[.9] tracking-[-.08em]">Complex days.<br /><span className="text-[#68736B]">Clearer systems.</span></h2>
           </div>
-          <p className="max-w-sm text-sm leading-7 text-[#F4F6FA]/55">Two different environments, one focus: software that makes the everyday work easier to manage.</p>
+          <p className="max-w-sm text-sm leading-7 text-[#565E58]">A closer look at two platforms shaped around real operational work, from the first guest booking to the details behind patient care.</p>
         </div>
 
-        <div className="grid gap-6 lg:grid-cols-2 lg:gap-8">
+        <div className="space-y-16 lg:space-y-24">
           {portfolio.projects.map((project, index) => {
             const detail = projectPreviewDetails[index] ?? projectPreviewDetails[0];
             return (
-              <Link key={project.title} to={`/projects/${project.slug}`} className="group block outline-offset-8 focus-visible:outline-[#7FE0E9]" aria-label={`View details for ${project.title}`}>
-                <article className="h-full overflow-hidden border border-white/10 bg-[#F4F6FA] text-[#111827] transition duration-500 group-hover:-translate-y-1 group-hover:border-[#7FE0E9]/45 group-hover:shadow-[0_22px_60px_rgba(0,0,0,0.2)]" data-aos="fade-up" data-aos-delay={index * 100}>
+              <Link key={project.title} to={`/projects/${project.slug}`} className={`group grid items-center gap-7 outline-offset-8 focus-visible:outline-[#89B929] lg:grid-cols-2 lg:gap-14 ${index % 2 ? "" : ""}`} aria-label={`View details for ${project.title}`}>
+                <div className={`overflow-hidden rounded-md bg-[#E8EBE6] transition duration-500 group-hover:shadow-[0_28px_70px_rgba(17,23,19,.13)] ${index % 2 ? "lg:order-2" : ""}`} data-aos={index % 2 ? "fade-left" : "fade-right"}>
                   <ProjectPreview project={project} detail={detail} compact />
-                  <div className="px-5 pb-6 pt-2 sm:px-7 sm:pb-8">
-                    <div className="flex items-center justify-between border-t border-[#111827]/15 pt-4 text-[9px] uppercase tracking-[0.18em] text-[#FF7759]"><span>{project.number} / {project.type}</span><ArrowUpRight size={16} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" /></div>
-                    <h3 className="mt-4 font-serif text-2xl font-normal leading-tight tracking-[-0.035em] sm:text-3xl">{project.title}</h3>
-                    <p className="mt-3 max-w-lg text-xs leading-6 text-[#111827]/60 sm:text-sm">{project.description}</p>
-                    <div className="mt-5 flex flex-wrap gap-2">{project.tags.map((tag) => <span key={tag} className="border border-[#111827]/15 px-2.5 py-1.5 text-[8px] uppercase tracking-[0.12em] text-[#111827]/55">{tag}</span>)}</div>
-                    <span className="mt-6 inline-flex items-center gap-2 border-b border-[#111827]/25 pb-1.5 text-[9px] uppercase tracking-[0.16em] transition group-hover:border-[#FF7759] group-hover:text-[#FF7759]">Open project file <ArrowUpRight size={12} /></span>
+                </div>
+                <article className={`px-1 py-3 ${index % 2 ? "lg:order-1" : ""}`} data-aos="fade-up" data-aos-delay="100">
+                  <div className="mb-5 flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[.2em] text-[#68736B]"><span className="grid h-8 w-8 place-items-center rounded-full bg-[#E9ECE6] text-[#111713]">{project.number}</span>{project.type}<span className="h-px w-8 bg-[#111713]/20" /> Featured project</div>
+                  <h3 className="max-w-xl text-[clamp(2.3rem,4.3vw,4.25rem)] font-semibold leading-[.96] tracking-[-.07em]">{project.title}</h3>
+                  <p className="mt-5 max-w-xl text-sm leading-7 text-[#565E58] sm:text-base">{project.description}</p>
+                  <div className="mt-6 flex flex-wrap gap-x-2 gap-y-2">{project.tags.slice(0, 4).map((tag) => <span key={tag} className="rounded-full border border-[#111713]/15 px-3 py-1.5 text-[9px] font-medium text-[#48514A]">{tag}</span>)}</div>
+                  <div className="mt-8 flex items-center gap-4 border-t border-[#111713]/15 pt-5">
+                    <span className="grid h-11 w-11 place-items-center rounded-full bg-[#B8F34A] transition-transform duration-300 group-hover:rotate-45"><ArrowUpRight size={18} /></span>
+                    <span><span className="block text-sm font-semibold">Explore the project</span><span className="mt-1 block text-xs text-[#69716B]">Workflow, platform features & technical notes</span></span>
                   </div>
                 </article>
               </Link>
