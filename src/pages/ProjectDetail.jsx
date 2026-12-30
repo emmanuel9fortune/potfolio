@@ -10,6 +10,7 @@ import {
 import { Link, useParams } from "react-router-dom";
 import { portfolio } from "../data/portfolio";
 import { ProjectPreview, projectPreviewDetails } from "../components/Projects";
+import LineMotif from "../components/LineMotif";
 
 function SitePreview({ title, url, icon: Icon, label }) {
   return (
@@ -25,7 +26,8 @@ function SitePreview({ title, url, icon: Icon, label }) {
 
 function ProjectHeader({ project, isHotel }) {
   return (
-    <section className="relative overflow-hidden bg-[#111713] px-6 py-16 text-[#F6F7F4] sm:px-10 sm:py-20 lg:px-16 lg:py-24">
+    <section className="site-line-grid site-line-grid-dark relative isolate overflow-hidden bg-[#111713] px-6 py-16 text-[#F6F7F4] sm:px-10 sm:py-20 lg:px-16 lg:py-24">
+      <LineMotif tone="dark" />
       <div className="pointer-events-none absolute -right-20 top-1/2 h-80 w-80 -translate-y-1/2 rounded-full border border-[#B8F34A]/15" />
       <div className="pointer-events-none absolute -right-10 top-1/2 h-60 w-60 -translate-y-1/2 rounded-full border border-[#89B929]/20" />
       <div className="relative mx-auto max-w-7xl">

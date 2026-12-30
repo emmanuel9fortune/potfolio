@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { portfolio } from "../data/portfolio";
+import LineMotif from "./LineMotif";
 
 export const projectPreviewDetails = [
   {
@@ -87,8 +88,9 @@ export function ProjectPreview({ project, detail, compact = false }) {
 
 export default function Projects() {
   return (
-    <section id="work" className="bg-[#F6F7F4] px-5 py-20 text-[#111713] sm:px-8 lg:px-12 lg:py-28">
-      <div className="mx-auto max-w-[1440px]">
+    <section id="work" className="site-line-grid site-line-grid-soft relative isolate bg-[#F6F7F4] px-5 py-20 text-[#111713] sm:px-8 lg:px-12 lg:py-28">
+      <LineMotif className="line-motif-work" />
+      <div className="relative z-[1] mx-auto max-w-[1440px]">
         <div className="mb-14 grid gap-7 border-b border-[#111713]/15 pb-8 md:grid-cols-[1fr_330px] md:items-end" data-aos="fade-up">
           <div>
             <p className="text-[10px] font-semibold uppercase tracking-[.22em] text-[#68736B]">Selected work <span className="ml-2 text-[#A4AAA5]">/ 01 — 02</span></p>

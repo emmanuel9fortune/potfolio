@@ -38,3 +38,65 @@ a:focus-visible, button:focus-visible { outline: 2px solid #89B929; outline-offs
   50% { transform: translate3d(0, -14px, 0) scale(1.04); }
 }
 .atlas-drift { animation: atlas-drift 8s ease-in-out infinite; }
+
+/* A quiet technical grid gives the portfolio the same measured, engineered
+   feel as the reference while leaving the content in front of it. */
+.site-line-grid {
+  isolation: isolate;
+}
+.site-line-grid::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(17, 23, 19, .075) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 23, 19, .075) 1px, transparent 1px);
+  background-size: 76px 76px;
+  mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, .8) 45%, transparent 100%);
+}
+.site-line-grid-soft::before {
+  background-size: 92px 92px;
+  opacity: .42;
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, rgba(0, 0, 0, .55) 60%, transparent 100%);
+}
+.site-line-grid-dark::before {
+  background-image:
+    linear-gradient(to right, rgba(246, 247, 244, .09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(246, 247, 244, .09) 1px, transparent 1px);
+  background-size: 84px 84px;
+  mask-image: linear-gradient(120deg, transparent 0%, #000 42%, rgba(0, 0, 0, .55) 78%, transparent 100%);
+}
+
+.line-motif { opacity: .68; }
+.line-motif-track { stroke-width: 1; opacity: .2; }
+.line-motif-flow {
+  stroke-width: 2;
+  stroke-dasharray: 32 150;
+  stroke-dashoffset: 0;
+  opacity: .86;
+  animation: line-motif-flow 13s linear infinite;
+}
+.line-motif-flow-two { animation-duration: 17s; animation-direction: reverse; }
+.line-motif-flow-three { animation-duration: 21s; animation-delay: -9s; }
+.line-motif-vertical { opacity: .7; }
+.line-motif-node {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: line-motif-pulse 3.6s ease-in-out infinite;
+}
+.line-motif-node-late { animation-delay: -1.8s; }
+.line-motif-work { opacity: .3; }
+
+@keyframes line-motif-flow {
+  to { stroke-dashoffset: -380; }
+}
+@keyframes line-motif-pulse {
+  0%, 100% { opacity: .3; transform: scale(.7); }
+  50% { opacity: .9; transform: scale(1.45); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .line-motif-flow, .line-motif-node { animation: none; }
+}
