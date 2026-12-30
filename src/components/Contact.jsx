@@ -1,4 +1,4 @@
-import { ArrowUpRight, Github } from "lucide-react";
+import { ArrowUpRight, Code2 } from "lucide-react";
 import { portfolio } from "../data/portfolio";
 
 export default function Contact() {
@@ -12,7 +12,7 @@ export default function Contact() {
             <p className="mt-5 max-w-lg text-sm leading-7 text-[#17251F]/60">For project enquiries and collaborations, find me on GitHub.</p>
           </div>
           <a href={portfolio.socials.github} target="_blank" rel="noreferrer" className="group inline-flex w-fit items-center gap-3 border border-[#17251F]/20 px-5 py-3.5 text-sm text-[#17251F] transition hover:border-[#8B6B3F] hover:text-[#8B6B3F]">
-            <Github size={17} /> GitHub profile <ArrowUpRight size={15} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            <Code2 size={17} /> GitHub profile <ArrowUpRight size={15} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </a>
         </div>
       </div>
