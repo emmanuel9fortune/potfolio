@@ -13,6 +13,11 @@ export const portfolio = {
     github: "https://github.com/emmanuel9fortune",
   },
 
+  contact: {
+    whatsapp: "+2347067172161",
+    businessRegistration: "8615938",
+  },
+
   skills: [
     "JavaScript",
     "React",
