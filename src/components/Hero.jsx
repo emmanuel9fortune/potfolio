@@ -1,5 +1,8 @@
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowUpRight, BedDouble, Hospital } from "lucide-react";
 import { portfolio } from "../data/portfolio";
+import { Link } from "react-router-dom";
+
+const projectIcons = [BedDouble, Hospital];
 
 export default function Hero() {
   return (
@@ -10,14 +13,14 @@ export default function Hero() {
           <div className="max-w-4xl">
             <div className="mb-9 inline-flex items-center gap-3 border-b border-[#D1B37C]/45 pb-3 text-[10px] uppercase tracking-[0.28em] text-[#D1B37C]" data-aos="fade-up">
               <span className="h-1.5 w-1.5 rounded-full bg-[#D1B37C]" />
-              Software developer · {portfolio.location}
+              ELVN / SOFTWARE SYSTEMS · {portfolio.location}
             </div>
             <h1 className="max-w-4xl font-serif text-[clamp(3.5rem,6vw,6rem)] font-normal leading-[0.96] tracking-[-0.06em] text-[#F4F0E7]" data-aos="fade-up" data-aos-delay="80">
-              Thoughtful software,<br />
-              <span className="italic text-[#D1B37C]">made for real work.</span>
+              Behind a smooth day<br />
+              <span className="italic text-[#D1B37C]">is a good system.</span>
             </h1>
             <p className="mt-8 max-w-xl text-base leading-8 text-[#F4F0E7]/65 sm:text-lg" data-aos="fade-up" data-aos-delay="160">
-              I build practical digital products and management systems for the way people work every day.
+              I build practical software for hospitality, healthcare, and the people keeping both moving.
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-5" data-aos="fade-up" data-aos-delay="240">
               <a href="#work" className="group inline-flex items-center gap-3 bg-[#D1B37C] px-6 py-3.5 text-sm font-medium text-[#17251F] transition hover:bg-[#E0C99B]">
@@ -27,19 +30,27 @@ export default function Hero() {
             </div>
           </div>
 
-          <div className="relative mx-auto w-full max-w-[390px] lg:justify-self-end" data-aos="fade-left" data-aos-delay="180">
+          <div className="relative mx-auto w-full max-w-[430px] lg:justify-self-end" data-aos="fade-left" data-aos-delay="180">
             <div className="absolute -inset-5 border border-[#D1B37C]/20" />
-            <div className="relative aspect-[4/5] overflow-hidden bg-[#26362E]">
-              <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_72%_28%,rgba(209,179,124,.22),transparent_42%)]" />
-              <div className="absolute inset-x-8 top-10 h-px bg-[#D1B37C]/35" />
-              <div className="absolute left-8 top-8 font-serif text-5xl text-[#D1B37C]/80">E.</div>
-              <div className="absolute bottom-9 left-8 right-8 border-t border-[#D1B37C]/35 pt-5">
-                <p className="text-[10px] uppercase tracking-[0.25em] text-[#D1B37C]">Independent practice</p>
-                <p className="mt-3 font-serif text-3xl leading-tight text-[#F4F0E7]">Clear thinking.<br />Useful technology.</p>
-                <p className="mt-5 text-xs uppercase tracking-[0.18em] text-[#F4F0E7]/45">{portfolio.name} · Nigeria</p>
+            <div className="relative overflow-hidden bg-[#26362E] p-6 sm:p-8">
+              <div className="mb-7 flex items-center justify-between border-b border-[#D1B37C]/30 pb-4 text-[9px] uppercase tracking-[0.2em] text-[#D1B37C]">
+                <span>Field notes / project index</span><span>01—02</span>
               </div>
-              <div className="absolute bottom-[43%] right-8 h-28 w-28 rounded-full border border-[#D1B37C]/25" />
-              <div className="absolute bottom-[46%] right-11 h-[5.5rem] w-[5.5rem] rounded-full border border-[#D1B37C]/15" />
+              <p className="mb-5 font-serif text-2xl text-[#F4F0E7]">Systems in practice.</p>
+              <div className="border-t border-[#F4F0E7]/15">
+                {portfolio.projects.map((project, index) => {
+                  const Icon = projectIcons[index] ?? BedDouble;
+                  return (
+                    <Link key={project.slug} to={`/projects/${project.slug}`} className="group flex items-center gap-4 border-b border-[#F4F0E7]/15 py-5 transition-colors hover:bg-white/[0.035]">
+                      <span className="font-mono text-[10px] text-[#D1B37C]">{project.number}</span>
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center border border-[#D1B37C]/25 text-[#D1B37C]"><Icon size={17} strokeWidth={1.4} /></span>
+                      <span className="min-w-0 flex-1"><span className="block text-[9px] uppercase tracking-[0.18em] text-[#F4F0E7]/40">{project.type}</span><span className="mt-1 block text-sm text-[#F4F0E7]/85">{project.title}</span></span>
+                      <ArrowUpRight size={16} className="shrink-0 text-[#F4F0E7]/40 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#D1B37C]" />
+                    </Link>
+                  );
+                })}
+              </div>
+              <p className="mt-5 text-[9px] uppercase tracking-[0.16em] text-[#F4F0E7]/40">Hospitality · healthcare · software</p>
             </div>
           </div>
         </div>

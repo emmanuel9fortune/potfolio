@@ -70,8 +70,8 @@ export default function Projects() {
     <section id="work" className="bg-[#F4F0E7] px-6 py-24 text-[#17251F] sm:px-10 lg:px-16 lg:py-32">
       <div className="mx-auto max-w-7xl">
         <div className="mb-14 flex flex-col justify-between gap-7 border-b border-[#17251F]/15 pb-9 md:flex-row md:items-end" data-aos="fade-up">
-          <div><p className="text-[10px] uppercase tracking-[0.28em] text-[#8B6B3F]">Selected projects</p><h2 className="mt-4 font-serif text-[clamp(3rem,6.5vw,6rem)] font-normal leading-[0.95] tracking-[-0.055em] text-[#17251F]">Made for the<br /><span className="italic text-[#8B6B3F]">work that matters.</span></h2></div>
-          <p className="max-w-sm text-sm leading-7 text-[#17251F]/60">Two management system projects built around the practical needs of hospitality and healthcare.</p>
+          <div><p className="text-[10px] uppercase tracking-[0.28em] text-[#8B6B3F]">Systems index · 01—02</p><h2 className="mt-4 font-serif text-[clamp(3rem,6.5vw,6rem)] font-normal leading-[0.95] tracking-[-0.055em] text-[#17251F]">From guest stays<br /><span className="italic text-[#8B6B3F]">to patient care.</span></h2></div>
+          <p className="max-w-sm text-sm leading-7 text-[#17251F]/60">Two different environments, one focus: software that makes the everyday work easier to manage.</p>
         </div>
         <div className="space-y-16 lg:space-y-24">
           {portfolio.projects.map((project, index) => {
