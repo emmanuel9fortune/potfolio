@@ -1,7 +1,8 @@
 import { ArrowUpRight, BedDouble, CalendarDays, ClipboardList, LayoutDashboard, Search, UsersRound } from "lucide-react";
 import { portfolio } from "../data/portfolio";
+import { Link } from "react-router-dom";
 
-const previewDetails = [
+export const projectPreviewDetails = [
   {
     app: "Hospitality desk",
     icon: BedDouble,
@@ -18,7 +19,7 @@ const previewDetails = [
   },
 ];
 
-function ProjectPreview({ project, detail }) {
+export function ProjectPreview({ project, detail }) {
   const Icon = detail.icon;
 
   return (
@@ -74,18 +75,20 @@ export default function Projects() {
         </div>
         <div className="space-y-16 lg:space-y-24">
           {portfolio.projects.map((project, index) => {
-            const detail = previewDetails[index] ?? previewDetails[0];
+            const detail = projectPreviewDetails[index] ?? projectPreviewDetails[0];
             return (
-              <article key={project.title} className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr] lg:items-center lg:gap-12" data-aos="fade-up">
-                <ProjectPreview project={project} detail={detail} />
-                <div className="py-1 lg:py-5">
+              <Link key={project.title} to={`/projects/${project.slug}`} className="group block outline-offset-8 focus-visible:outline-[#8B6B3F]" aria-label={`View details for ${project.title}`}>
+                <article className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr] lg:items-center lg:gap-12" data-aos="fade-up">
+                  <div className="transition duration-300 group-hover:shadow-[0_18px_50px_rgba(23,37,31,0.12)]"><ProjectPreview project={project} detail={detail} /></div>
+                  <div className="py-1 lg:py-5">
                   <p className="text-[10px] uppercase tracking-[0.22em] text-[#8B6B3F]">{project.number} <span className="px-2 text-[#17251F]/25">/</span> {project.type}</p>
                   <h3 className="mt-4 max-w-lg font-serif text-3xl leading-[1.05] tracking-[-0.035em] text-[#17251F] sm:text-4xl">{project.title}</h3>
                   <p className="mt-5 max-w-lg text-sm leading-7 text-[#17251F]/60">{project.description}</p>
                   <div className="mt-6 flex flex-wrap gap-2">{project.tags.map((tag) => <span key={tag} className="border border-[#17251F]/15 px-3 py-1.5 text-[9px] uppercase tracking-[0.13em] text-[#17251F]/60">{tag}</span>)}</div>
-                  <a href="#contact" className="group mt-8 inline-flex items-center gap-2 border-b border-[#17251F]/25 pb-2 text-xs uppercase tracking-[0.14em] text-[#17251F] transition hover:border-[#8B6B3F] hover:text-[#8B6B3F]">Ask about this project <ArrowUpRight size={14} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /></a>
-                </div>
-              </article>
+                    <span className="mt-8 inline-flex items-center gap-2 border-b border-[#17251F]/25 pb-2 text-xs uppercase tracking-[0.14em] text-[#17251F] transition group-hover:border-[#8B6B3F] group-hover:text-[#8B6B3F]">View project details <ArrowUpRight size={14} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /></span>
+                  </div>
+                </article>
+              </Link>
             );
           })}
         </div>
