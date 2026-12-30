@@ -16,10 +16,10 @@ export default function Navbar() {
       <nav className="mx-auto flex h-[62px] max-w-[1440px] items-center justify-between rounded-full border border-[#111713]/10 bg-[#F6F7F4]/90 px-5 shadow-[0_8px_30px_rgba(17,23,19,.06)] backdrop-blur-xl sm:px-7">
         <a
           href="#top"
-          className="flex flex-col text-[#111827]"
+          className="flex shrink-0 items-center overflow-hidden rounded-md bg-white"
+          aria-label="Elvn Enterprise home"
         >
-          <span className="font-sans text-xl font-bold leading-none tracking-[-0.07em]">ELVN<span className="text-[#89B929]">.</span></span>
-          <span className="mt-1 text-[8px] font-medium uppercase tracking-[0.17em] text-[#111713]/45">Software systems</span>
+          <img src="/elvn-enterprise-logo.png" alt="Elvn Enterprise" className="h-11 w-[132px] object-cover sm:h-[54px] sm:w-[160px]" />
         </a>
 
         <div className="hidden items-center gap-8 md:flex">
