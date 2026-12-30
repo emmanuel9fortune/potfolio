@@ -35,37 +35,19 @@ export const portfolio = {
   projects: [
     {
       number: "01",
-      title: "iRunor",
+      title: "Hotel Management System",
       description:
-        "A digital marketplace connecting businesses, customers and delivery services.",
-      tags: ["React", "Node.js", "MongoDB"],
-      type: "Full Stack",
+        "A management system project shaped around the day-to-day needs of hotel operations, bringing essential workflows into one digital product.",
+      tags: ["Hospitality", "Operations", "Management system"],
+      type: "Hospitality",
     },
     {
       number: "02",
-      title: "FilePal",
+      title: "Hospital Management System",
       description:
-        "A cross-device file transfer system connecting mobile devices with desktop computers.",
-      tags: ["React Native", "Electron", "WebSocket"],
-      type: "Desktop / Mobile",
-    },
-    {
-      number: "03",
-      title: "Crypto Platform",
-      description:
-        "A modern financial platform interface for managing NGN and cryptocurrency transactions.",
-      tags: ["React", "Tailwind", "API"],
-      type: "Fintech",
-    },
-  ],
-
-  experience: [
-    {
-      year: "2025",
-      company: "iRunor",
-      role: "Software Developer",
-      description:
-        "Worked on the development of a marketplace platform, building frontend interfaces and backend services.",
+        "A healthcare management system project focused on supporting the everyday coordination and administration of a hospital.",
+      tags: ["Healthcare", "Administration", "Management system"],
+      type: "Healthcare",
     },
   ],
 };
