@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
-import { portfolio } from "../data/portfolio";
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);

@@ -12,7 +12,7 @@ export default function Hero() {
               <span className="h-1.5 w-1.5 rounded-full bg-[#D1B37C]" />
               Software developer · {portfolio.location}
             </div>
-            <h1 className="max-w-4xl font-serif text-[clamp(3.8rem,8.5vw,8.4rem)] font-normal leading-[0.91] tracking-[-0.065em] text-[#F4F0E7]" data-aos="fade-up" data-aos-delay="80">
+            <h1 className="max-w-4xl font-serif text-[clamp(3.5rem,6vw,6rem)] font-normal leading-[0.96] tracking-[-0.06em] text-[#F4F0E7]" data-aos="fade-up" data-aos-delay="80">
               Thoughtful software,<br />
               <span className="italic text-[#D1B37C]">made for real work.</span>
             </h1>
